@@ -415,7 +415,7 @@ function budget(){
   v.textContent = gap <= 1 ? t("fits", {p:ils(annuity(need, r, n))}) : t("short", {g:ils(gap), w:t(byInc < byLtv ? "wInc" : "wLtv")});
   $("e-fine").textContent = t("budgetFine", {r:pct(rate)});
   const plain = k => t(k).replace(" (₪)", "");
-  $("e-send").href = wa([t("waGeneral"), `${t("ptype")}: ${t(b.type)}`, ...["price","equity","costs","income","debt"].map(k => `${plain(k)}: ${ils(b[k])}`), `${t("maxLoan")}: ${ils(max)}`, v.textContent].join("\n"));
+  $("e-send").href = wa([t("waGeneral"), `${t("ptype")}: ${t(b.type)}`, ...["price","equity","costs","income","debt"].map(k => `${plain(k)}: ${ils(b[k])}`), `${t("pti")}: ${pct(b.pti*100, 0)}`, `${t("maxLoan")}: ${ils(max)}`, v.textContent].join("\n"));
 }
 
 /* ---------- Bank of Israel data ---------- */
