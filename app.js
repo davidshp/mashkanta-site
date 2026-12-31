@@ -163,6 +163,7 @@ function quick(){
   $("q-amt").value = q.amount; $("q-years").value = q.years; $("q-rate").value = rate;
   $("q-amt-o").textContent = ils(q.amount); $("q-years-o").textContent = q.years + " " + t("yearsUnit"); $("q-rate-o").textContent = pct(rate);
   $("q-pay").textContent = ils(pay); $("q-total").textContent = ils(pay*n); $("q-int").textContent = ils(interest);
+  $("q-send").href = wa([t("waGeneral"), `${t("amount")}: ${ils(q.amount)}`, `${t("years")}: ${q.years} ${t("yearsUnit")}`, `${t("rate")}: ${pct(rate)}`, `${t("monthly")}: ${ils(pay)}`, `${t("total")}: ${ils(pay*n)}`].join("\n"));
   $("q-p").style.width = q.amount/(pay*n)*100 + "%"; $("q-i").style.width = interest/(pay*n)*100 + "%";
   const alt = q.years >= 15 ? q.years - 5 : q.years + 5;
   const p2 = annuity(q.amount, rate/1200, alt*12), s = interest - (p2*alt*12 - q.amount);
@@ -413,6 +414,8 @@ function budget(){
   v.className = "verdict " + (gap <= 1 ? "ok" : "no");
   v.textContent = gap <= 1 ? t("fits", {p:ils(annuity(need, r, n))}) : t("short", {g:ils(gap), w:t(byInc < byLtv ? "wInc" : "wLtv")});
   $("e-fine").textContent = t("budgetFine", {r:pct(rate)});
+  const plain = k => t(k).replace(" (₪)", "");
+  $("e-send").href = wa([t("waGeneral"), `${t("ptype")}: ${t(b.type)}`, ...["price","equity","costs","income","debt"].map(k => `${plain(k)}: ${ils(b[k])}`), `${t("maxLoan")}: ${ils(max)}`, v.textContent].join("\n"));
 }
 
 /* ---------- Bank of Israel data ---------- */

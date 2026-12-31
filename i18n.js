@@ -1,5 +1,9 @@
 /* every text on the site: key: [Hebrew, Russian, English] */
 window.I18N = {
+dCalc:["מחשבון", "Калькулятор", "Calculator"],
+dRefi:["מיחזור", "Рефинанс", "Refinance"],
+dRates:["ריביות", "Ставки", "Rates"],
+dWa:["וואטסאפ", "WhatsApp", "WhatsApp"],
 n3:["+3","3+","3+"],
 n5:["+5","5+","5+"],
 stat5:["שנות ניסיון בייעוץ משכנתאות", "лет опыта в ипотечном консультировании", "years of experience in mortgage advising"],
