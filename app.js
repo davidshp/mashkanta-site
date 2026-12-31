@@ -282,6 +282,10 @@ function stacked(m){
     return `<path d="M${up.join("L")}L${dn.join("L")}Z" fill="${TYPES[s.type].color}" stroke="#fff" stroke-width="1.5"/>`;
   }).join("");
   box.innerHTML = svgFrame(W, H, B, t(state.view === "pay" ? "chartPay" : "chartBal"), g);
+  /* explain the step down: a shorter track is paid off before the others */
+  const ends = key === "pay" ? m.list.filter(s => s.months < m.len).sort((a, b) => a.months - b.months) : [];
+  $("chart-note").hidden = !ends.length;
+  $("chart-note").textContent = ends.map(s => t("chartEnd", {y:+(s.months/12).toFixed(1), t:t(TYPES[s.type].key)})).join(" ");
   hover(box, W, L, R, m.len, x, i => `<b>${t("year")} ${Math.floor(i/12)+1}, ${t("month")} ${i%12+1}</b>` +
     m.list.map(s => `<div><span>${dot(TYPES[s.type].color)}${esc(t(TYPES[s.type].key))}</span><span>${ils(s[key][i] || 0)}</span></div>`).join("") +
     `<div><b>${t("sumW")}</b><b>${ils(stacks[stacks.length-1][i])}</b></div>`);
