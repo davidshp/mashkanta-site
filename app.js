@@ -375,7 +375,7 @@ function refi(){
     options.map(o => [dot(TYPES[o.type].color) + esc(t(TYPES[o.type].key)), ils(o.save), (o.n/12).toFixed(1), pct(o.rate), ils(o.pay),
       !o.allowed ? t("notAlone") : best && o.type === best.type && o.save > 0 ? `<b class="low">${t("best")}</b>` : ""]));
 
-  $("r-each").innerHTML = table([t("trackType"), t("colSave"), t("colVerdict"), t("colSaveM"), t("colFee")],
+  $("r-each").innerHTML = table([t("trackType"), t("colSaveEach"), t("colVerdict"), t("colSaveM"), t("colFee")],
     state.refi.filter(x => x.amount > 0 && x.years > 0).map((x, i) => {
       const n = Math.round(Math.min(30, x.years)*12), rate = x.offer == null ? defaultRate(x.type, x.years) : x.offer;
       const old = schedule(x.amount, x.type, x.rate, n, a), neu = schedule(x.amount, x.type, rate, n, a);

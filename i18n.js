@@ -100,7 +100,7 @@ allTracks:["אותה יתרה במסלול אחד, בהחזר דומה להיו�
 notAlone:["לא ניתן כמסלול יחיד","нельзя одной программой","not allowed alone"], best:["המשתלם ביותר","выгоднее всего","best value"],
 perTrack:["מחזור כל מסלול בנפרד, באותה תקופה","Рефинансирование каждой программы отдельно, тот же срок","Refinance each track separately, same term"],
 vKeep:["להשאיר","оставить","keep"], vRefi:["כדאי לבדוק","стоит проверить","worth checking"], vMaybe:["חיסכון קטן","малая экономия","small saving"],
-colFee:["עמלת היוון","Комиссия дисконтирования","Break fee"], colVerdict:["המלצה","Вывод","Verdict"], colSaveM:["שינוי בהחזר","Изменение платежа","Payment change"], colSave:["חיסכון נטו","Чистая экономия","Net saving"],
+colFee:["עמלת היוון","Комиссия дисконтирования","Break fee"], colVerdict:["המלצה","Вывод","Verdict"], colSaveM:["שינוי בהחזר","Изменение платежа","Payment change"], colSaveEach:["חיסכון אחרי עמלת היוון, לפני שכר טרחה","Экономия после комиссии, без оплаты консультанта","Saving after break fee, before advisory fee"], colSave:["חיסכון נטו","Чистая экономия","Net saving"],
 incFee:["לנכות את שכר הטרחה למחזור (₪4,900)","Вычесть стоимость услуги (₪4,900)","Deduct the advisory fee (₪4,900)"],
 otherCost:["עלויות נוספות: שמאות, רישום (₪)","Прочие расходы: оценка, регистрация (₪)","Other costs: appraisal, registration (₪)"],
 feesLine:["עמלות יציאה משוערות: {f} (היוון {c}, תפעולית {o}).","Оценка комиссий за досрочное погашение: {f} (дисконтирование {c}, операционная {o}).","Estimated exit fees: {f} (break fee {c}, handling {o})."],
