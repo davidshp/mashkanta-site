@@ -1,5 +1,6 @@
 /* every text on the site: key: [Hebrew, Russian, English] */
 window.I18N = {
+stat5:["שנים במשכנתאות", "лет в ипотеке", "years in mortgages"],
 chartEnd:["בסוף שנה {y} מסתיים מסלול {t}, ולכן ההחזר החודשי יורד.", "После года {y} заканчивается программа «{t}», поэтому платёж снижается.", "The {t} track ends after year {y}, so the monthly payment drops."],
 menu:["תפריט", "Меню", "Menu"],
 mQuick:["מחשבון משכנתא חינם", "Бесплатный ипотечный калькулятор", "Free mortgage calculator"],
