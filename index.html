@@ -38,8 +38,8 @@ a{color:inherit}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid transparent;font:600 1rem var(--body);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
-.btn:active,.dock a:active,.burger:active,.seg button:active,.langs button:active{transform:scale(.95)}
-.drawer li a:active{background:var(--paper)}
+.btn:active,.dock :is(a,button):active,.burger:active,.seg button:active,.langs button:active{transform:scale(.95)}
+.drawer li button:active{background:var(--paper)}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-h)}
 .btn-mint{background:var(--mint);color:var(--ink)}
@@ -227,9 +227,10 @@ html.underline a{text-decoration:underline!important}
   .svc,.steps,.form-g{grid-template-columns:minmax(0,1fr)}
   .track-g,.mini{grid-template-columns:1fr 1fr 1fr;gap:8px}
   .stat b{font-size:1.35rem}
-  .dock{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:25;bottom:0;inset-inline:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
-  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:0;border-radius:10px;text-decoration:none;color:var(--ink);font:500 .76rem var(--body)}
-  .dock a:active{background:var(--paper)}
+  .dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:25;bottom:0;inset-inline:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+  header .burger{display:none}
+  .dock a,.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;min-width:0;border-radius:10px;text-decoration:none;color:var(--ink);font:500 .72rem var(--body);background:none;border:0;padding:0;cursor:pointer}
+  .dock a:active,.dock button:active{background:var(--paper)}
   .dock svg{width:24px;height:24px}
   .dock .dock-wa{color:var(--accent)}
   .a11y-btn{bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -332,31 +333,29 @@ dialog.drawer{width:min(340px,86vw);height:100%;height:100dvh;max-height:100dvh;
 .drawer-h{display:flex;gap:12px;align-items:center;font-size:1.2rem}
 .drawer .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--paper);cursor:pointer;color:var(--ink);display:grid;place-items:center;padding:0}
 .x path{transform-origin:12px 12px}
-dialog[open] .x .l1{transform:rotate(45deg) translateY(6px);animation:x1 .22s ease .06s backwards}
-dialog[open] .x .l2{opacity:0;animation:x2 .22s ease .06s backwards}
-dialog[open] .x .l3{transform:rotate(-45deg) translateY(-6px);animation:x3 .22s ease .06s backwards}
+dialog[open] .x .l1{transform:rotate(45deg) translateY(6px);animation:x1 .24s ease-out backwards}
+dialog[open] .x .l2{opacity:0;animation:x2 .24s ease-out backwards}
+dialog[open] .x .l3{transform:rotate(-45deg) translateY(-6px);animation:x3 .24s ease-out backwards}
 @keyframes x1{from{transform:rotate(0) translateY(0)}}
 @keyframes x2{from{opacity:1}}
 @keyframes x3{from{transform:rotate(0) translateY(0)}}
-dialog.drawer[open]{animation:drawer-in .22s cubic-bezier(.2,.8,.2,1) backwards}
+dialog.drawer[open]{animation:drawer-in .24s ease-out backwards}
 html[dir=ltr] dialog.drawer[open]{animation-name:drawer-in-ltr}
-dialog.drawer[open]::backdrop{animation:fade-in .22s ease backwards}
+dialog.drawer[open]::backdrop{animation:fade-in .24s ease-out backwards}
 @keyframes drawer-in{from{transform:translateX(100%)}}
 @keyframes drawer-in-ltr{from{transform:translateX(-100%)}}
 @keyframes fade-in{from{opacity:0}}
-dialog[open] .drawer-in :is(h3,li){animation:item-in .13s ease-out backwards;animation-delay:calc(50ms + var(--i)*10ms)}
-@keyframes item-in{from{opacity:0;transform:translateY(8px)}}
-.dock a,.burger,.seg button,.langs button{transition:transform .1s,background-color .1s}
+.dock a,.dock button,.burger,.seg button,.langs button{transition:transform .1s,background-color .1s}
 html.no-motion :is(dialog.drawer,dialog.drawer *,dialog.drawer::backdrop){animation:none!important}
-html.no-motion :is(.btn,.dock a,.burger,.seg button,.langs button):active{transform:none}
-@media (prefers-reduced-motion:reduce){dialog.drawer,dialog.drawer *,dialog.drawer::backdrop{animation:none!important}:is(.btn,.dock a,.burger,.seg button,.langs button):active{transform:none}}
+html.no-motion :is(.btn,.dock a,.dock button,.burger,.seg button,.langs button):active{transform:none}
+@media (prefers-reduced-motion:reduce){dialog.drawer,dialog.drawer *,dialog.drawer::backdrop{animation:none!important}:is(.btn,.dock a,.dock button,.burger,.seg button,.langs button):active{transform:none}}
 html.no-motion .x path{animation:none!important}
 @media (prefers-reduced-motion:reduce){.x path{animation:none!important}}
 .drawer ul{list-style:none;margin:0;padding:0}
 .drawer h3{margin:4px 0 -8px;font-size:.82rem;font-weight:700;color:var(--accent)}
 .drawer .btn{margin-top:auto;flex:none}
-.drawer li a{display:block;padding:9px 6px;line-height:1.35;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
-.drawer li a:hover{color:var(--accent)}
+.drawer li button{display:block;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 6px;font:500 1rem/1.35 var(--body);color:var(--ink);cursor:pointer}
+.drawer li button:hover{color:var(--accent)}
 .links a{display:flex;align-items:center;gap:14px}
 .links a .ico{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff}
 .links a .ico svg{width:26px;height:26px}
@@ -568,17 +567,17 @@ html.no-motion .x path{animation:none!important}
   <div class="links-f" style="display:flex;flex-wrap:wrap;gap:18px;margin-top:18px"><button type="button" data-open="d-access" data-t="access"></button><button type="button" data-open="d-privacy" data-t="privacy"></button><span><span data-t="name"></span> · <span data-t="role"></span> · <span data-t="footerOnline"></span></span></div>
 </div></footer>
 
-<div class="dock"><a href="#calc" data-goto="quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-t="dCalc"></span></a><a href="#calc" data-goto="refi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 4.5L20 15M20 20v-5h-5"/></svg><span data-t="dRefi"></span></a><a href="#data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4 3 2.5L20 7"/></svg><span data-t="dRates"></span></a><a class="dock-wa" data-wa="waGeneral" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span data-t="dWa"></span></a></div>
+<div class="dock"><button type="button" data-target="calc" data-go="quick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg><span data-t="dCalc"></span></button><button type="button" data-target="calc" data-go="refi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14.5 4.5L20 15M20 20v-5h-5"/></svg><span data-t="dRefi"></span></button><button type="button" data-target="data" data-go=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 15l3.5-4 3 2.5L20 7"/></svg><span data-t="dRates"></span></button><button type="button" data-target="about" data-go=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-3.6 3.8-5.5 7-5.5s6 1.9 7 5.5"/></svg><span data-t="dAbout"></span></button><a class="dock-wa" data-wa="waGeneral" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span data-t="dWa"></span></a></div>
 
 <button class="a11y-btn" type="button" id="a11y-btn" data-al="a11y" aria-expanded="false" aria-controls="a11y-panel"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 7.5 9.5 9v4L7.5 21l2 .5L12 15l2.500 6.500 2-.5-2-8V9L20 7.500l-.5-2L12 7 4.500 5.500Z"/></svg></button>
 <div class="a11y-panel" id="a11y-panel" hidden><button type="button" data-a="big-text" aria-pressed="false" data-t="aBig"></button><button type="button" data-a="high-contrast" aria-pressed="false" data-t="aContrast"></button><button type="button" data-a="underline" aria-pressed="false" data-t="aLinks"></button><button type="button" data-a="no-motion" aria-pressed="false" data-t="aMotion"></button></div>
 
-<dialog id="menu" class="drawer" aria-labelledby="menu-h"><div class="drawer-in"><div class="drawer-h"><button type="button" class="x" data-close data-al="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button><b id="menu-h" data-t="menu"></b></div><h3 style="--i:0" data-t="mGroupCalc"></h3><ul><li style="--i:1"><a href="#calc" data-go="quick" data-t="mQuick"></a></li><li style="--i:2"><a href="#calc" data-go="tracks" data-t="mTracks"></a></li><li style="--i:3"><a href="#calc" data-go="refi" data-t="mRefi"></a></li><li style="--i:4"><a href="#calc" data-go="budget" data-t="mBudget"></a></li></ul><h3 style="--i:5" data-t="mGroupInfo"></h3><ul><li style="--i:6"><a href="#data" data-go="" data-t="mData"></a></li><li style="--i:7"><a href="#services" data-go="" data-t="mServices"></a></li><li style="--i:8"><a href="#process" data-go="" data-t="mProcess"></a></li><li style="--i:9"><a href="#pricing" data-go="" data-t="mPrice"></a></li><li style="--i:10"><a href="#about" data-go="" data-t="mAbout"></a></li><li style="--i:11"><a href="#faq" data-go="" data-t="mFaq"></a></li></ul><a class="btn btn-primary" data-wa="waGeneral" data-t="ctaWa" target="_blank" rel="noopener"></a></div></dialog>
+<dialog id="menu" class="drawer" aria-labelledby="menu-h"><div class="drawer-in"><div class="drawer-h"><button type="button" class="x" data-close data-al="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button><b id="menu-h" data-t="menu"></b></div><h3 data-t="mGroupCalc"></h3><ul><li><button type="button" data-target="calc" data-go="quick" data-t="mQuick"></button></li><li><button type="button" data-target="calc" data-go="tracks" data-t="mTracks"></button></li><li><button type="button" data-target="calc" data-go="refi" data-t="mRefi"></button></li><li><button type="button" data-target="calc" data-go="budget" data-t="mBudget"></button></li></ul><h3 data-t="mGroupInfo"></h3><ul><li><button type="button" data-target="data" data-go="" data-t="mData"></button></li><li><button type="button" data-target="services" data-go="" data-t="mServices"></button></li><li><button type="button" data-target="process" data-go="" data-t="mProcess"></button></li><li><button type="button" data-target="pricing" data-go="" data-t="mPrice"></button></li><li><button type="button" data-target="about" data-go="" data-t="mAbout"></button></li><li><button type="button" data-target="faq" data-go="" data-t="mFaq"></button></li></ul><a class="btn btn-primary" data-wa="waGeneral" data-t="ctaWa" target="_blank" rel="noopener"></a></div></dialog>
 <dialog id="d-access"><h2 data-t="access"></h2><p data-t="accessText"></p><button class="btn btn-primary" type="button" data-close data-t="close"></button></dialog>
 <dialog id="d-privacy"><h2 data-t="privacy"></h2><p data-t="privacyText"></p><button class="btn btn-primary" type="button" data-close data-t="close"></button></dialog>
 
 <script src="data.js"></script>
-<script src="i18n.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

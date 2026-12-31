@@ -20,6 +20,7 @@ const date = iso => new Date(iso + (iso.length === 7 ? "-15" : "")).toLocaleDate
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const sum = a => a.reduce((x, y) => x + y, 0);
 const wa = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+const waCalc = (intro, rows) => wa([t(intro), "", t("waDetails"), ...rows.map(r => "• " + r), "", t("waEnd")].join("\n"));
 
 /* ---------- data ---------- */
 const prime = D.boi.rate + 1.5;
@@ -163,7 +164,7 @@ function quick(){
   $("q-amt").value = q.amount; $("q-years").value = q.years; $("q-rate").value = rate;
   $("q-amt-o").textContent = ils(q.amount); $("q-years-o").textContent = q.years + " " + t("yearsUnit"); $("q-rate-o").textContent = pct(rate);
   $("q-pay").textContent = ils(pay); $("q-total").textContent = ils(pay*n); $("q-int").textContent = ils(interest);
-  $("q-send").href = wa([t("waGeneral"), `${t("amount")}: ${ils(q.amount)}`, `${t("years")}: ${q.years} ${t("yearsUnit")}`, `${t("rate")}: ${pct(rate)}`, `${t("monthly")}: ${ils(pay)}`, `${t("total")}: ${ils(pay*n)}`].join("\n"));
+  $("q-send").href = waCalc("waCalcIntro", [`${t("amount")}: ${ils(q.amount)}`, `${t("years")}: ${q.years} ${t("yearsUnit")}`, `${t("rate")}: ${pct(rate)}`, `${t("monthly")}: ${ils(pay)}`, `${t("total")}: ${ils(pay*n)}`]);
   $("q-p").style.width = q.amount/(pay*n)*100 + "%"; $("q-i").style.width = interest/(pay*n)*100 + "%";
   const alt = q.years >= 15 ? q.years - 5 : q.years + 5;
   const p2 = annuity(q.amount, rate/1200, alt*12), s = interest - (p2*alt*12 - q.amount);
@@ -231,7 +232,7 @@ function tracks(){
 
   compare(m);
   const lines = rows.filter(x => x.amount > 0).map(x => `${t(TYPES[x.type].key)}: ${ils(x.amount)}, ${x.years} ${t("yearsUnit")}, ${pct(x.rate)}`);
-  $("t-send").href = wa(`${t("waGeneral")}\n${lines.join("\n")}\n${t("sFirst")}: ${ils(m.first)}\n${t("sTotal")}: ${ils(m.total)}`);
+  $("t-send").href = waCalc("waCalcIntro", [...lines, `${t("sFirst")}: ${ils(m.first)}`, `${t("sTotal")}: ${ils(m.total)}`]);
 }
 function compare(current){
   const box = $("t-cmp");
@@ -396,7 +397,7 @@ function refi(){
       return [dot(TYPES[x.type].color) + esc(t(TYPES[x.type].key)), ils(save), t(save > 10000 ? "vRefi" : save > 0 ? "vMaybe" : "vKeep"), ils(neu.pay[0] - old.pay[0]), ils(fees[i])];
     }));
   const lines = rows.map(x => `${t(TYPES[x.type].key)}: ${ils(x.amount)}, ${x.years} ${t("yearsUnit")}, ${pct(x.rate)}`);
-  $("r-send").href = wa(`${t("waRefi")}\n${lines.join("\n")}\n${t("nowPay")}: ${ils(now.first)}`);
+  $("r-send").href = waCalc("waRefiIntro", [...lines, `${t("nowPay")}: ${ils(now.first)}`]);
 }
 
 /* ---------- budget ---------- */
@@ -415,7 +416,7 @@ function budget(){
   v.textContent = gap <= 1 ? t("fits", {p:ils(annuity(need, r, n))}) : t("short", {g:ils(gap), w:t(byInc < byLtv ? "wInc" : "wLtv")});
   $("e-fine").textContent = t("budgetFine", {r:pct(rate)});
   const plain = k => t(k).replace(" (₪)", "");
-  $("e-send").href = wa([t("waGeneral"), `${t("ptype")}: ${t(b.type)}`, ...["price","equity","costs","income","debt"].map(k => `${plain(k)}: ${ils(b[k])}`), `${t("pti")}: ${pct(b.pti*100, 0)}`, `${t("maxLoan")}: ${ils(max)}`, v.textContent].join("\n"));
+  $("e-send").href = waCalc("waCalcIntro", [`${t("ptype")}: ${t(b.type)}`, ...["price","equity","costs","income","debt"].map(k => `${plain(k)}: ${ils(b[k])}`), `${t("pti")}: ${pct(b.pti*100, 0)}`, `${t("maxLoan")}: ${ils(max)}`, v.textContent]);
 }
 
 /* ---------- Bank of Israel data ---------- */
@@ -513,12 +514,15 @@ $("copy").addEventListener("click", () => {
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => $(b.dataset.open).showModal()));
 document.addEventListener("touchstart", () => {}, {passive:true});
 const menu = $("menu");
+function goTo(b){
+  if (b.dataset.go) showTab(b.dataset.go);
+  requestAnimationFrame(() => $(b.dataset.target).scrollIntoView());
+}
+document.querySelectorAll(".dock button").forEach(b => b.addEventListener("click", () => goTo(b)));
 menu.addEventListener("click", e => {
   if (e.target === menu) return menu.close();
-  const a = e.target.closest("a[data-go]"); if (!a) return;
-  e.preventDefault(); menu.close();
-  if (a.dataset.go) showTab(a.dataset.go);
-  requestAnimationFrame(() => document.querySelector(a.getAttribute("href")).scrollIntoView());
+  const b = e.target.closest("button[data-target]"); if (!b) return;
+  menu.close(); goTo(b);
 });
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 const panel = $("a11y-panel"), opener = $("a11y-btn");
