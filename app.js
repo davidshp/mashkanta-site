@@ -511,6 +511,7 @@ $("copy").addEventListener("click", () => {
   navigator.clipboard.writeText(text).then(() => { $("copy").textContent = t("copied"); setTimeout(() => $("copy").textContent = t("copyBtn"), 2000); }, manual);
 });
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => $(b.dataset.open).showModal()));
+document.addEventListener("touchstart", () => {}, {passive:true});
 const menu = $("menu");
 menu.addEventListener("click", e => {
   if (e.target === menu) return menu.close();

@@ -1,5 +1,7 @@
 /* every text on the site: key: [Hebrew, Russian, English] */
 window.I18N = {
+mGroupCalc:["מחשבונים", "Калькуляторы", "Calculators"],
+mGroupInfo:["מידע", "Информация", "Information"],
 dCalc:["מחשבון", "Калькулятор", "Calculator"],
 dRefi:["מיחזור", "Рефинанс", "Refinance"],
 dRates:["ריביות", "Ставки", "Rates"],

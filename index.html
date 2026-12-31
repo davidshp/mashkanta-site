@@ -38,7 +38,8 @@ a{color:inherit}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid transparent;font:600 1rem var(--body);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
-.btn:active{transform:translateY(1px)}
+.btn:active,.dock a:active,.burger:active,.seg button:active,.langs button:active{transform:scale(.95)}
+.drawer li a:active{background:var(--paper)}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-h)}
 .btn-mint{background:var(--mint);color:var(--ink)}
@@ -331,18 +332,31 @@ dialog.drawer{width:min(340px,86vw);height:100%;height:100dvh;max-height:100dvh;
 .drawer-h{display:flex;gap:12px;align-items:center;font-size:1.2rem}
 .drawer .x{width:44px;height:44px;border:0;border-radius:10px;background:var(--paper);cursor:pointer;color:var(--ink);display:grid;place-items:center;padding:0}
 .x path{transform-origin:12px 12px}
-dialog[open] .x .l1{transform:rotate(45deg) translateY(6px);animation:x1 .4s ease .1s backwards}
-dialog[open] .x .l2{opacity:0;animation:x2 .4s ease .1s backwards}
-dialog[open] .x .l3{transform:rotate(-45deg) translateY(-6px);animation:x3 .4s ease .1s backwards}
+dialog[open] .x .l1{transform:rotate(45deg) translateY(6px);animation:x1 .22s ease .06s backwards}
+dialog[open] .x .l2{opacity:0;animation:x2 .22s ease .06s backwards}
+dialog[open] .x .l3{transform:rotate(-45deg) translateY(-6px);animation:x3 .22s ease .06s backwards}
 @keyframes x1{from{transform:rotate(0) translateY(0)}}
 @keyframes x2{from{opacity:1}}
 @keyframes x3{from{transform:rotate(0) translateY(0)}}
+dialog.drawer[open]{animation:drawer-in .22s cubic-bezier(.2,.8,.2,1) backwards}
+html[dir=ltr] dialog.drawer[open]{animation-name:drawer-in-ltr}
+dialog.drawer[open]::backdrop{animation:fade-in .22s ease backwards}
+@keyframes drawer-in{from{transform:translateX(100%)}}
+@keyframes drawer-in-ltr{from{transform:translateX(-100%)}}
+@keyframes fade-in{from{opacity:0}}
+dialog[open] .drawer-in :is(h3,li){animation:item-in .13s ease-out backwards;animation-delay:calc(50ms + var(--i)*10ms)}
+@keyframes item-in{from{opacity:0;transform:translateY(8px)}}
+.dock a,.burger,.seg button,.langs button{transition:transform .1s,background-color .1s}
+html.no-motion :is(dialog.drawer,dialog.drawer *,dialog.drawer::backdrop){animation:none!important}
+html.no-motion :is(.btn,.dock a,.burger,.seg button,.langs button):active{transform:none}
+@media (prefers-reduced-motion:reduce){dialog.drawer,dialog.drawer *,dialog.drawer::backdrop{animation:none!important}:is(.btn,.dock a,.burger,.seg button,.langs button):active{transform:none}}
 html.no-motion .x path{animation:none!important}
 @media (prefers-reduced-motion:reduce){.x path{animation:none!important}}
-.drawer ul{list-style:none;margin:0;padding:0;flex:1}
-.drawer li a{display:block;padding:13px 6px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+.drawer ul{list-style:none;margin:0;padding:0}
+.drawer h3{margin:4px 0 -8px;font-size:.82rem;font-weight:700;color:var(--accent)}
+.drawer .btn{margin-top:auto;flex:none}
+.drawer li a{display:block;padding:9px 6px;line-height:1.35;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
 .drawer li a:hover{color:var(--accent)}
-.drawer .btn{margin-top:8px}
 .links a{display:flex;align-items:center;gap:14px}
 .links a .ico{flex:none;width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:#fff}
 .links a .ico svg{width:26px;height:26px}
@@ -559,12 +573,12 @@ html.no-motion .x path{animation:none!important}
 <button class="a11y-btn" type="button" id="a11y-btn" data-al="a11y" aria-expanded="false" aria-controls="a11y-panel"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 7.5 9.5 9v4L7.5 21l2 .5L12 15l2.500 6.500 2-.5-2-8V9L20 7.500l-.5-2L12 7 4.500 5.500Z"/></svg></button>
 <div class="a11y-panel" id="a11y-panel" hidden><button type="button" data-a="big-text" aria-pressed="false" data-t="aBig"></button><button type="button" data-a="high-contrast" aria-pressed="false" data-t="aContrast"></button><button type="button" data-a="underline" aria-pressed="false" data-t="aLinks"></button><button type="button" data-a="no-motion" aria-pressed="false" data-t="aMotion"></button></div>
 
-<dialog id="menu" class="drawer" aria-labelledby="menu-h"><div class="drawer-in"><div class="drawer-h"><button type="button" class="x" data-close data-al="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button><b id="menu-h" data-t="menu"></b></div><ul><li><a href="#calc" data-go="quick" data-t="mQuick"></a></li><li><a href="#calc" data-go="tracks" data-t="mTracks"></a></li><li><a href="#calc" data-go="refi" data-t="mRefi"></a></li><li><a href="#calc" data-go="budget" data-t="mBudget"></a></li><li><a href="#data" data-go="" data-t="mData"></a></li><li><a href="#services" data-go="" data-t="mServices"></a></li><li><a href="#process" data-go="" data-t="mProcess"></a></li><li><a href="#pricing" data-go="" data-t="mPrice"></a></li><li><a href="#about" data-go="" data-t="mAbout"></a></li><li><a href="#faq" data-go="" data-t="mFaq"></a></li></ul><a class="btn btn-primary" data-wa="waGeneral" data-t="ctaWa" target="_blank" rel="noopener"></a></div></dialog>
+<dialog id="menu" class="drawer" aria-labelledby="menu-h"><div class="drawer-in"><div class="drawer-h"><button type="button" class="x" data-close data-al="close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 18h18"/></svg></button><b id="menu-h" data-t="menu"></b></div><h3 style="--i:0" data-t="mGroupCalc"></h3><ul><li style="--i:1"><a href="#calc" data-go="quick" data-t="mQuick"></a></li><li style="--i:2"><a href="#calc" data-go="tracks" data-t="mTracks"></a></li><li style="--i:3"><a href="#calc" data-go="refi" data-t="mRefi"></a></li><li style="--i:4"><a href="#calc" data-go="budget" data-t="mBudget"></a></li></ul><h3 style="--i:5" data-t="mGroupInfo"></h3><ul><li style="--i:6"><a href="#data" data-go="" data-t="mData"></a></li><li style="--i:7"><a href="#services" data-go="" data-t="mServices"></a></li><li style="--i:8"><a href="#process" data-go="" data-t="mProcess"></a></li><li style="--i:9"><a href="#pricing" data-go="" data-t="mPrice"></a></li><li style="--i:10"><a href="#about" data-go="" data-t="mAbout"></a></li><li style="--i:11"><a href="#faq" data-go="" data-t="mFaq"></a></li></ul><a class="btn btn-primary" data-wa="waGeneral" data-t="ctaWa" target="_blank" rel="noopener"></a></div></dialog>
 <dialog id="d-access"><h2 data-t="access"></h2><p data-t="accessText"></p><button class="btn btn-primary" type="button" data-close data-t="close"></button></dialog>
 <dialog id="d-privacy"><h2 data-t="privacy"></h2><p data-t="privacyText"></p><button class="btn btn-primary" type="button" data-close data-t="close"></button></dialog>
 
 <script src="data.js"></script>
-<script src="i18n.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="i18n.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
