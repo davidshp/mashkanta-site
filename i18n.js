@@ -48,7 +48,7 @@ avgFixC:["קבועה צמודה, ממוצע","Фикс. с индексацие�
 infl1y:["אינפלציה צפויה לשנה","Ожидаемая инфляция за год","Expected inflation, 1 year"],
 stale:["שימו לב: הנתונים עודכנו לאחרונה ב־{d}.","Внимание: данные обновлялись {d}.","Note: data was last updated on {d}."],
 
-linksTitle:["כל הקישורים במקום אחד","Все ссылки в одном месте","All my links in one place"],
+linksTitle:["צרו קשר", "Контакты", "Get in touch"],
 linkRefiT:["בדיקת מחזור משכנתא: חינם","Проверка рефинансирования: бесплатно","Mortgage refinance check: free"],
 linkRefiS:["בוואטסאפ, בלי התחייבות. בודקים אם אפשר לחסוך.","В WhatsApp, без обязательств. Проверим, можно ли сэкономить.","On WhatsApp, no commitment. Let's see if you can save."],
 linkFirstT:["קונים דירה ראשונה?","Покупаете первую квартиру?","Buying your first apartment?"],
