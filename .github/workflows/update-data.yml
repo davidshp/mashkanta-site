@@ -42,8 +42,12 @@ jobs:
         with: { path: _site }
       - id: deploy
         uses: actions/deploy-pages@v5
+      # one missed update is only a warning; fail the run (and send mail) once the data is 3 days old
       - name: Report a failed data update
         if: steps.update.outcome == 'failure'
         run: |
-          echo "::error::Bank of Israel update failed; the site was deployed with the previous data.js"
-          exit 1
+          last=$(grep -o '"fetched":"[0-9-]*"' data.js | cut -d'"' -f4)
+          age=$(( ($(date -u +%s) - $(date -u -d "$last" +%s)) / 86400 ))
+          msg="Bank of Israel update failed; the site was deployed with data from $last"
+          if [ "$age" -ge 3 ]; then echo "::error::$msg"; exit 1; fi
+          echo "::warning::$msg"
