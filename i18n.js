@@ -1,5 +1,18 @@
 /* every text on the site: key: [Hebrew, Russian, English] */
 window.I18N = {
+menu:["תפריט", "Меню", "Menu"],
+mQuick:["מחשבון משכנתא חינם", "Бесплатный ипотечный калькулятор", "Free mortgage calculator"],
+mTracks:["בניית תמהיל לפי מסלולים", "Состав ипотеки по программам", "Build a mix by track"],
+mRefi:["בדיקת המשכנתא הקיימת", "Проверить мою ипотеку", "Check my current mortgage"],
+mBudget:["כמה משכנתא אפשר לקבל?", "Сколько мне одобрят?", "How much can I borrow?"],
+mData:["ריביות ונתוני בנק ישראל", "Ставки и данные Банка Израиля", "Rates and Bank of Israel data"],
+mServices:["במה אני עוזר", "Чем я помогаю", "How I help"],
+mProcess:["איך זה עובד", "Как это работает", "How it works"],
+mPrice:["מחירון", "Цены", "Pricing"],
+mAbout:["נעים להכיר: מי אני", "Обо мне", "About me"],
+mFaq:["שאלות נפוצות", "Частые вопросы", "FAQ"],
+monthL:["חודש", "Месяц", "Month"],
+yearL:["שנה", "Год", "Year"],
 skip:["דלגו לתוכן","К содержанию","Skip to content"],
 title:["דוד שפק | יועץ משכנתאות","Давид Шпак | ипотечный консультант","David Shpak | Mortgage Advisor"],
 name:["דוד שפק","Давид Шпак","David Shpak"],
@@ -26,7 +39,7 @@ linkRefiS:["בוואטסאפ, בלי התחייבות. בודקים אם אפש�
 linkFirstT:["קונים דירה ראשונה?","Покупаете первую квартиру?","Buying your first apartment?"],
 linkFirstS:["שלחו הודעה בוואטסאפ ונבנה יחד את הדרך לבית.","Напишите в WhatsApp, вместе построим путь к вашему дому.","Send me a WhatsApp message and we'll plan your way home together."],
 linkIgS:["טיפים קצרים על משכנתאות","короткие советы по ипотеке","short mortgage tips"],
-linkInS:["מי אני: Financial Analyst at Amdocs","Кто я: Financial Analyst at Amdocs","Who I am: Financial Analyst at Amdocs"],
+linkInS:["מי אני: אנליסט פיננסי באמדוקס","Кто я: финансовый аналитик в Amdocs","Who I am: Financial Analyst at Amdocs"],
 linkCallT:["חייגו אליי","Позвонить мне","Call me"], linkMailT:["שלחו מייל","Написать письмо","Send an email"],
 
 calcTitle:["מחשבוני משכנתא","Ипотечные калькуляторы","Mortgage calculators"],
@@ -152,7 +165,7 @@ copyBtn:["העתקת המחירון לשליחה","Скопировать цен
 priceText:["מחירון: דוד שפק, יועץ משכנתאות\n• בדיקה ראשונית ובדיקת כדאיות מחזור: חינם, בלי התחייבות\n• תמהיל / חוות דעת בלבד: ₪2,900 (מתקזז אם ממשיכים לליווי מלא)\n• מחזור משכנתא: ₪4,900, עם ערבות חיסכון: לא חסכתם יותר משכר הטרחה, לא משלמים\n• דירה ראשונה / ליווי מלא: ₪6,900\nהמחירים כוללים מע״מ וקבועים בכתב לפני שמתחילים. תשלום: 50% אחרי אישור עקרוני, 50% בחתימה. משולם רק על ידכם, בלי עמלה מהבנק.","Цены: Давид Шпак, ипотечный консультант\n• Первичная проверка и проверка рефинансирования: бесплатно, без обязательств\n• Только состав / заключение: ₪2,900 (засчитывается при полном сопровождении)\n• Рефинансирование: ₪4,900, с гарантией экономии: сэкономили не больше стоимости услуги, вы не платите\n• Первая квартира / полное сопровождение: ₪6,900\nЦены включают НДС и фиксируются письменно. Оплата: 50% после предварительного одобрения, 50% при подписании. Платите только вы, без комиссии от банка.","Pricing: David Shpak, Mortgage Advisor\n• Initial check and refinance feasibility: free, no commitment\n• Mix / opinion only: ₪2,900 (credited toward full service)\n• Refinance: ₪4,900, with a savings guarantee: if you don't save more than the fee, you don't pay\n• First apartment / full service: ₪6,900\nPrices include VAT and are fixed in writing before we start. Payment: 50% after approval in principle, 50% at signing. Paid only by you, no bank commission."],
 
 aboutTitle:["נעים להכיר","Приятно познакомиться","Nice to meet you"],
-aboutText:["אני דוד, אנליסט פיננסי (FP&A) באמדוקס, בכל יום אני בונה תחזיות ומודלים פיננסיים של מיליארדי דולרים ומציג אותם להנהלה. את אותה עבודה מדויקת עם מספרים אני מביא למשכנתא שלכם: בודק כל מסלול וכל ריבית, ומסביר הכול בשפה פשוטה, בעברית, ברוסית או באנגלית.","Я Давид, финансовый аналитик (FP&A) в Amdocs: каждый день строю прогнозы и финансовые модели на миллиарды долларов и презентую их руководству. Ту же точность в цифрах я приношу в вашу ипотеку: проверяю каждую программу и ставку и объясняю всё простым языком, на русском, иврите или английском.","I'm David, a Financial Analyst (FP&A) at Amdocs, every day I build forecasts and financial models worth billions of dollars and present them to management. I bring that same precision with numbers to your mortgage: checking every track and every rate, and explaining everything in plain language, in English, Hebrew or Russian."],
+aboutText:["אני דוד, אנליסט פיננסי (FP&A) באמדוקס. ביום-יום אני בונה תחזיות ומודלים פיננסיים בהיקף של מיליארדי דולרים ומציג אותם להנהלה.\n\nאת אותה דייקנות אני מביא למשכנתא שלכם: בודק כל מסלול וכל ריבית, מראה במספרים כמה תשלמו ואיפה אפשר לחסוך, ומסביר הכול בשפה פשוטה, בעברית, ברוסית או באנגלית.", "Я Давид, финансовый аналитик (FP&A) в Amdocs. Каждый день строю прогнозы и финансовые модели на миллиарды долларов и представляю их руководству.\n\nТу же точность я приношу в вашу ипотеку: проверяю каждую программу и ставку, показываю в цифрах, сколько вы заплатите и где можно сэкономить, и объясняю всё простым языком, на русском, иврите или английском.", "I'm David, a Financial Analyst (FP&A) at Amdocs. Day to day I build forecasts and financial models worth billions of dollars and present them to management.\n\nI bring the same precision to your mortgage: I check every track and every rate, show you in numbers what you will pay and where you can save, and explain it all in plain language, in English, Hebrew or Russian."],
 stat1:["שנים אנליסט פיננסי באמדוקס","лет финансовым аналитиком в Amdocs","years as a Financial Analyst at Amdocs"], stat2:["ציון תואר בניהול וכלכלה, בהצטיינות","оценка диплома по менеджменту и экономике, с отличием","degree grade in Management & Economics, with honors"], stat3:["שפות: עברית, רוסית, אנגלית","языка: русский, иврит, английский","languages: English, Hebrew, Russian"], stat4:["בעלי דירות שניהלתי מולם משא ומתן בהתחדשות עירונית","владельцев квартир, с которыми я вёл переговоры в проекте реновации","apartment owners I negotiated with in an urban renewal project"],
 
 faqT:["שאלות נפוצות","Частые вопросы","Common questions"],

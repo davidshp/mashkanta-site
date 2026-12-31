@@ -303,6 +303,14 @@ function history(){
 }
 
 /* ---------- my mortgage today ---------- */
+/* native month inputs follow the browser's language, so month and year are two selects */
+function monthField(x, i){
+  const [y, m] = x.start.split("-").map(Number), name = new Intl.DateTimeFormat(LOC[lang], {month:"long"});
+  const opt = (v, label, on) => `<option value="${v}"${on ? " selected" : ""}>${label}</option>`;
+  const months = Array.from({length:12}, (_, k) => opt(k+1, name.format(new Date(2000, k, 1)), k+1 === m)).join("");
+  const years = Array.from({length:+D.fetched.slice(0,4) - 2012}, (_, k) => opt(2013+k, 2013+k, 2013+k === y)).join("");
+  return `<div class="f date">${t("startF")}<span class="ym"><select id="r${i}-sm" data-i="${i}" data-k="sm" aria-label="${t("startF")}: ${t("monthL")}">${months}</select><select id="r${i}-sy" data-k="sy" data-i="${i}" aria-label="${t("startF")}: ${t("yearL")}">${years}</select></span></div>`;
+}
 function refiRows(){
   $("r-rows").innerHTML = state.refi.map((x, i) => {
     const v = TYPES[x.type].variable;
@@ -312,7 +320,7 @@ function refiRows(){
         ${field(t("balF"), `type="number" id="r${i}-amount" data-i="${i}" data-k="amount" min="0" step="10000" value="${x.amount}"`)}
         ${field(t("leftF"), `type="number" id="r${i}-years" data-i="${i}" data-k="years" min="1" max="30" value="${x.years}"`)}
         ${field(t("curRateF"), `type="number" id="r${i}-rate" data-i="${i}" data-k="rate" min="0" max="20" step="0.05" value="${x.rate}"`)}
-        ${x.type === "prime" ? "" : field(t("startF"), `type="month" id="r${i}-start" data-i="${i}" data-k="start" min="2013-05" max="${D.fetched.slice(0,7)}" value="${x.start}"`)}
+        ${x.type === "prime" ? "" : monthField(x, i)}
         ${v && x.type !== "prime" ? field(t("resetF"), `type="number" id="r${i}-reset" data-i="${i}" data-k="reset" min="0" max="60" value="${x.reset}"`) : ""}
         ${field(t("offerF"), `type="number" id="r${i}-offer" data-i="${i}" data-k="offer" min="0" max="20" step="0.05" value="${x.offer == null ? defaultRate(x.type, x.years) : x.offer}"`, `<span id="r${i}-src"></span>`)}
       </div>
@@ -449,7 +457,11 @@ function bindRows(boxId, list, redraw, calc, make){
     const {i, k} = e.target.dataset; if (i === undefined) return;
     const x = list()[i];
     if (k === "type") { x.type = e.target.value; if ("offer" in x) x.offer = null; else x.rate = null; redraw(); }
-    else if (k === "start") x.start = e.target.value || x.start;
+    else if (k === "sm" || k === "sy") {
+      const iso = $(`r${i}-sy`).value + "-" + String($(`r${i}-sm`).value).padStart(2, "0"), max = D.fetched.slice(0,7);
+      x.start = iso < "2013-05" ? "2013-05" : iso > max ? max : iso;
+      [$(`r${i}-sy`).value, $(`r${i}-sm`).value] = x.start.split("-").map(Number);
+    }
     else if (k === "offer" || (k === "rate" && !("offer" in x))) x[k] = e.target.value === "" ? null : +e.target.value;
     else x[k] = +e.target.value || 0;
     calc();
@@ -492,6 +504,14 @@ $("copy").addEventListener("click", () => {
   navigator.clipboard.writeText(text).then(() => { $("copy").textContent = t("copied"); setTimeout(() => $("copy").textContent = t("copyBtn"), 2000); }, manual);
 });
 document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", () => $(b.dataset.open).showModal()));
+const menu = $("menu");
+menu.addEventListener("click", e => {
+  if (e.target === menu) return menu.close();
+  const a = e.target.closest("a[data-go]"); if (!a) return;
+  e.preventDefault(); menu.close();
+  if (a.dataset.go) showTab(a.dataset.go);
+  requestAnimationFrame(() => document.querySelector(a.getAttribute("href")).scrollIntoView());
+});
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
 const panel = $("a11y-panel"), opener = $("a11y-btn");
 const togglePanel = open => { panel.hidden = !open; opener.setAttribute("aria-expanded", open); };
