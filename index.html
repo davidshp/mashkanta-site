@@ -145,6 +145,7 @@ th{color:var(--muted);font-weight:600}
 .verdict{padding:14px 16px;border-radius:11px;font-weight:600;margin-top:16px}
 .verdict.ok{background:#E4F4EE;color:#06513E}
 .verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.ask{background:#EAF1FB;color:var(--ink)}
 .meter{height:14px;background:var(--paper);border-radius:7px;overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--accent);border-radius:7px}
 .meter i.over{background:var(--bad)}
@@ -490,6 +491,7 @@ html.no-motion .x path{animation:none!important}
     <div class="col" id="r-out">
       <div class="card panel"><h3 data-t="nowT"></h3><div class="stats num " id="r-now"></div></div>
       <div class="card panel" aria-live="polite"><h3 data-t="recT"></h3><p class="verdict" id="r-rec" style="margin:0 0 14px"></p><div class="stats num " id="r-rec-stats"></div>
+        <p class="fine num" id="r-basis"></p>
         <p class="fine num" id="r-fees"></p><p class="fine" id="r-idx"></p>
         <div class="row-btns" style="margin-top:14px"><a class="btn btn-primary" id="r-send" data-t="sendCalc" target="_blank" rel="noopener"></a></div>
       </div>

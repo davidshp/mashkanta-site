@@ -341,6 +341,20 @@ function termFor(balance, type, rate, target, a){
   }
   return null;
 }
+/* legal mixes tested next to the single fixed tracks: at least a third stays fixed */
+const MIXES = [
+  {key:"mixPrime", parts:[["fixU", 1/3], ["prime", 2/3]]},
+  {key:"mixThree", parts:[["fixU", 1/3], ["prime", 1/3], ["varC", 1/3]]}
+];
+/* the whole balance in a mix, at the shortest term whose first payment does not exceed the target */
+function mixFor(balance, parts, target, a){
+  for (let n = 12; n <= 360; n++) {
+    const tracks = parts.map(([type, share]) => ({type, amount:balance*share, years:n/12, rate:defaultRate(type, n/12)}));
+    if (sum(tracks.map(x => schedule(x.amount, x.type, x.rate, n, a).pay[0])) <= target + 1)
+      return {n, m:build(tracks, a), rate:sum(tracks.map(x => x.amount*x.rate))/balance};
+  }
+  return null;
+}
 function refi(){
   const a = state.assume;
   const rows = state.refi.filter(x => x.amount > 0 && x.years > 0);
@@ -373,21 +387,32 @@ function refi(){
     n = termFor(balance, type, rate, now.first, a) || n;
     rate = defaultRate(type, n/12);
     const s = schedule(balance, type, rate, n, a);
-    return {type, n, rate, pay:s.pay[0], total:sum(s.pay), save:now.total - sum(s.pay) - exit, allowed:!TYPES[type].variable};
+    return {type, n, rate, pay:s.pay[0], month:s.pay, allowed:!TYPES[type].variable, types:[type], name:t(TYPES[type].key)};
   }).filter(Boolean);
-  const best = options.filter(o => o.allowed).sort((p, q) => q.save - p.save)[0];
+  MIXES.forEach(({key, parts}) => {
+    const mix = mixFor(balance, parts, now.first, a);
+    if (mix) options.push({n:mix.n, rate:mix.rate, pay:mix.m.first, month:mix.m.month, allowed:true, mix:true, types:parts.map(p => p[0]), name:t(key)});
+  });
+  /* today's money: discounted at the current average fixed rate */
+  const discount = toNominal(lastU[1]);
+  const pv = pay => pay.reduce((v, p, i) => v + p/Math.pow(1 + discount/1200, i+1), 0);
+  options.forEach(o => { o.save = now.total - sum(o.month) - exit; o.today = pv(now.month) - pv(o.month) - exit; });
+  /* worth checking only if an option saves both in total and in today's money */
+  const best = options.filter(o => o.allowed && o.save > 0 && o.today > 0).sort((p, q) => q.today - p.today)[0];
   const rec = $("r-rec");
-  if (best && best.save > 0) {
+  if (best) {
     const years = +(best.n/12).toFixed(1);
     rec.className = "verdict ok";
-    rec.textContent = t("recYes", {t:t(TYPES[best.type].key), r:pct(best.rate), y:years, s:ils(best.save)});
-    $("r-rec-stats").innerHTML = stat(t("gap"), pct(weighted - best.rate) ) + stat(t("newPay"), ils(best.pay)) + stat(t("newYears"), years + " " + t("yearsUnit")) + stat(t("netSave"), ils(best.save), "lead");
+    rec.textContent = t("recCheck", {m:best.mix ? best.name : t("oneTrack", {t:best.name}), s:ils(best.save), p:ils(best.today)});
+    $("r-rec-stats").innerHTML = stat(t("netSaveToday"), ils(best.today), "lead") + stat(t("netSave"), ils(best.save), "lead") +
+      stat(t("newPay"), ils(best.pay)) + stat(t("sMax"), ils(Math.max(...best.month))) + stat(t("newYears"), years + " " + t("yearsUnit")) + stat(t("rate"), pct(best.rate));
+    $("r-basis").textContent = [best.types.some(k => TYPES[k].variable) ? t("recRiskVar") : "", best.types.some(k => TYPES[k].linked) ? t("recRiskLink") : "", t("recBasis", {r:pct(discount)})].filter(Boolean).join(" ");
   } else {
-    rec.className = "verdict no"; rec.textContent = t("recNo"); $("r-rec-stats").innerHTML = "";
+    rec.className = "verdict ask"; rec.textContent = t("recNo"); $("r-rec-stats").innerHTML = ""; $("r-basis").textContent = "";
   }
-  $("r-all").innerHTML = table([t("trackType"), t("colSave"), t("newYears"), t("rate"), t("newPay"), ""],
-    options.map(o => [dot(TYPES[o.type].color) + esc(t(TYPES[o.type].key)), ils(o.save), (o.n/12).toFixed(1), pct(o.rate), ils(o.pay),
-      !o.allowed ? t("notAlone") : best && o.type === best.type && o.save > 0 ? `<b class="low">${t("best")}</b>` : ""]));
+  $("r-all").innerHTML = table([t("trackType"), t("colSave"), t("netSaveToday"), t("newYears"), t("rate"), t("newPay"), ""],
+    options.map(o => [o.types.map(k => dot(TYPES[k].color)).join("") + esc(o.name), ils(o.save), ils(o.today), (o.n/12).toFixed(1), pct(o.rate), ils(o.pay),
+      !o.allowed ? t("notAlone") : o === best ? `<b class="low">${t("best")}</b>` : ""]));
 
   $("r-each").innerHTML = table([t("trackType"), t("colSaveEach"), t("colVerdict"), t("colSaveM"), t("colFee")],
     state.refi.filter(x => x.amount > 0 && x.years > 0).map((x, i) => {
